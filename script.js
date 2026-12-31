@@ -110,16 +110,20 @@
 
   // ---------- Revelado al scroll (Intersection Observer) ----------
   var revealTargets = document.querySelectorAll(
-    ".reveal, .card, .step, .work-card, .section-head"
+    ".reveal, .card, .step, .work-card, .section-head, section, .site-footer"
   );
 
-  revealTargets.forEach(function (el) {
+  revealTargets.forEach(function (el, index) {
     el.classList.add("reveal");
+    // Delay escalonado para que las secciones aparezcan una tras otra
+    if (el.tagName === "SECTION" || el.classList.contains("site-footer")) {
+      el.style.transitionDelay = (index * 0.12) + "s";
+    }
   });
 
   var observerOptions = {
     root: null,
-    rootMargin: "0px 0px -80px 0px",
+    rootMargin: "0px 0px -90px 0px",
     threshold: 0.1,
   };
 
