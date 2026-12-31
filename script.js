@@ -110,7 +110,7 @@
 
   // ---------- Revelado al scroll (Intersection Observer) ----------
   var revealTargets = document.querySelectorAll(
-    ".reveal, .card, .step, .work-card, .section-head, section, .site-footer"
+    ".reveal, [reveal], .card, .step, .work-card, .section-head, section, .site-footer"
   );
 
   revealTargets.forEach(function (el, index) {
